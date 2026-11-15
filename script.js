@@ -1,6 +1,7 @@
-// Tailwind CSS configuration
+// Tailwind CSS configuration & dark mode default
 if (typeof tailwind !== 'undefined') {
   tailwind.config = {
+    darkMode: 'class',
     theme: {
       extend: {
         fontFamily: {
@@ -11,11 +12,26 @@ if (typeof tailwind !== 'undefined') {
   };
 }
 
+if (localStorage.getItem('theme') === 'light') {
+  document.documentElement.classList.remove('dark');
+} else {
+  document.documentElement.classList.add('dark');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize icons
   if (window.lucide) {
     window.lucide.createIcons();
   }
+
+  // Theme toggle (dark default)
+  const themeToggleBtns = document.querySelectorAll('.theme-toggle-btn');
+  themeToggleBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  });
 
   // Copy email to clipboard
   const copyEmailBtn = document.getElementById('copy-email-btn');
