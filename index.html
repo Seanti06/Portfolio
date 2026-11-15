@@ -1,732 +1,387 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sean Manuel Chua · Portfolio</title>
-  <meta name="description" content="Portfolio of Sean Manuel Chua, 4th-year BSIT student building software applications with Java, Python, and JavaScript." />
-
-  <!-- Google Fonts Preconnect -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles.css" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Application Logic & Tailwind Dark Mode Config -->
-  <script src="script.js"></script>
-
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sean Manuel Chua - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
+<body class="bg-[#ffffff] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#ffffff]">
+    <div id="mobile-backdrop" class="fixed inset-0 bg-[#0a0a0a]/60 z-30 hidden lg:hidden" aria-hidden="true"></div>
 
-<body class="bg-[#fafafa] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-white antialiased min-h-screen lg:h-screen lg:overflow-hidden transition-colors duration-150">
+    <div class="min-h-screen lg:h-screen flex flex-col lg:flex-row bg-[#ffffff] dark:bg-[#0a0a0a]">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 shrink-0 bg-[#ffffff] dark:bg-[#0a0a0a] border-r border-[#e5e5e5] dark:border-[#222222] transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-150 flex flex-col justify-between p-6 overflow-y-auto">
+            <div>
+                <div class="flex items-start justify-between gap-3">
+                    <img src="assets/images/profile.jpg" alt="Sean Manuel Chua" class="w-14 h-14 object-cover border border-[#e5e5e5] dark:border-[#222222]" />
+                    <button id="mobile-close-btn" type="button" class="lg:hidden p-2 border border-[#e5e5e5] dark:border-[#222222] text-[#0a0a0a] dark:text-[#ffffff]" aria-label="Close navigation">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
 
-  <!-- Mobile Top Header -->
-  <header class="lg:hidden sticky top-0 z-40 bg-white dark:bg-[#121212] border-b border-neutral-200 dark:border-neutral-800 px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2.5">
-      <img src="assets/images/profile.jpg" alt="Sean Manuel Chua" class="w-8 h-8 rounded-full object-cover object-top border border-neutral-300 dark:border-neutral-700" />
-      <div>
-        <h2 class="font-bold text-xs text-black dark:text-white leading-tight">Sean Manuel Chua</h2>
-        <p class="text-[10px] text-neutral-500 dark:text-neutral-400">4th-Year BSIT Student</p>
-      </div>
-    </div>
-    <div class="flex items-center gap-2">
-      <button class="theme-toggle-btn p-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer" aria-label="Toggle color mode">
-        <i data-lucide="sun" class="w-4 h-4 hidden dark:inline"></i>
-        <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
-      </button>
-      <button class="open-modal-btn bg-black dark:bg-white text-white dark:text-black hover:opacity-90 text-xs font-semibold px-3 py-1.5 rounded-full inline-flex items-center gap-1 transition cursor-pointer" data-target="contact-modal">
-        <span>Get in touch</span>
-        <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-      </button>
-      <button id="mobile-menu-toggle" aria-label="Toggle Navigation Menu" class="p-1.5 rounded-lg text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer">
-        <i data-lucide="menu" class="w-5 h-5"></i>
-      </button>
-    </div>
-  </header>
+                <div class="mt-4">
+                    <p class="text-sm font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Sean Manuel Chua</p>
+                    <p class="text-xs text-[#525252] dark:text-[#a3a3a3] mt-0.5">4th-Year BSIT Student</p>
+                    <p class="text-xs text-[#525252] dark:text-[#a3a3a3]">Philippines</p>
+                </div>
 
-  <!-- Mobile Navigation Backdrop -->
-  <div id="mobile-backdrop" class="fixed inset-0 bg-black/60 z-40 hidden transition-opacity"></div>
+                <div class="mt-4 pt-4 border-t border-[#e5e5e5] dark:border-[#222222] flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
+                    <a href="https://www.facebook.com/sean.chua.908579" target="_blank" rel="noopener noreferrer" class="text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] underline-offset-4 hover:underline">Facebook</a>
+                    <a href="https://www.instagram.com/oni.seanti/" target="_blank" rel="noopener noreferrer" class="text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] underline-offset-4 hover:underline">Instagram</a>
+                    <a href="mailto:chuaseanmanuel3@gmail.com" class="text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] underline-offset-4 hover:underline">Email</a>
+                </div>
 
-  <!-- MAIN APP CONTAINER -->
-  <div class="w-full min-h-screen lg:h-screen lg:overflow-hidden flex flex-col lg:flex-row">
+                <div class="mt-3 relative inline-block">
+                    <button id="copy-email-btn" type="button" class="text-xs px-2.5 py-1.5 border border-[#e5e5e5] dark:border-[#222222] text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] hover:border-[#0a0a0a] dark:hover:border-[#ffffff] transition-colors">Copy email</button>
+                    <span id="copy-email-tooltip" class="hidden absolute left-0 top-full mt-1 px-2 py-0.5 text-xs bg-[#0a0a0a] text-[#ffffff] dark:bg-[#ffffff] dark:text-[#0a0a0a] whitespace-nowrap">Copied</span>
+                </div>
 
-    <!-- LEFT SIDEBAR -->
-    <aside id="sidebar" class="fixed lg:static top-0 left-0 h-screen w-60 xl:w-64 bg-white dark:bg-[#121212] border-r border-neutral-200 dark:border-neutral-800 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col justify-between p-4 xl:p-5 shrink-0">
-      
-      <!-- Close Button for Mobile Drawer -->
-      <button id="mobile-close-btn" aria-label="Close Navigation Menu" class="lg:hidden absolute top-4 right-4 p-1.5 rounded-lg text-neutral-500 hover:text-black dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 cursor-pointer">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
+                <nav id="sidebar-nav" class="mt-6 pt-5 border-t border-[#e5e5e5] dark:border-[#222222] flex flex-col gap-1" aria-label="Primary">
+                    <a href="#top" data-view="home" class="nav-link active pl-3 py-1.5 text-sm">Home</a>
+                    <a href="#projects" data-target="projects-modal" class="nav-link open-modal-btn pl-3 py-1.5 text-sm">Projects</a>
+                    <a href="#skills" data-target="skills-modal" class="nav-link open-modal-btn pl-3 py-1.5 text-sm">Tech Skills</a>
+                    <a href="#certifications" data-target="certifications-modal" class="nav-link open-modal-btn pl-3 py-1.5 text-sm">Certifications</a>
+                    <a href="#feedback" data-target="feedback-modal" class="nav-link open-modal-btn pl-3 py-1.5 text-sm">Feedback</a>
+                    <a href="#about" data-target="about-modal" class="nav-link open-modal-btn pl-3 py-1.5 text-sm">About</a>
+                    <a href="#contact" data-target="contact-modal" class="nav-link open-modal-btn pl-3 py-1.5 text-sm">Contact</a>
+                </nav>
+            </div>
 
-      <div>
-        <!-- Profile Section -->
-        <div class="flex flex-col items-center text-center pt-1">
-          <div class="w-24 h-24 xl:w-28 xl:h-28 mx-auto rounded-full overflow-hidden border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900 p-1 mb-2.5">
-            <img src="assets/images/profile.jpg" alt="Sean Manuel Chua" class="w-full h-full object-cover object-top rounded-full" />
-          </div>
+            <footer class="pt-5 border-t border-[#e5e5e5] dark:border-[#222222] flex flex-col gap-3">
+                <button type="button" class="theme-toggle-btn inline-flex items-center justify-between w-full px-3 py-2 text-xs border border-[#e5e5e5] dark:border-[#222222] text-[#0a0a0a] dark:text-[#ffffff] hover:border-[#0a0a0a] dark:hover:border-[#ffffff] transition-colors">
+                    <span>Switch theme</span>
+                    <span class="dark:hidden"><i data-lucide="moon" class="w-3.5 h-3.5"></i></span>
+                    <span class="hidden dark:inline"><i data-lucide="sun" class="w-3.5 h-3.5"></i></span>
+                </button>
+                <p class="text-xs text-[#525252] dark:text-[#a3a3a3] leading-snug">&copy; 2026 Sean Manuel Chua. All rights reserved.</p>
+            </footer>
+        </aside>
 
-          <h1 class="text-[15px] font-bold text-black dark:text-white tracking-tight">Sean Manuel Chua</h1>
-          <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">4th-Year BSIT Student</p>
-
-          <!-- 4 Circular Social Buttons -->
-          <div class="flex items-center justify-center gap-2 mt-3">
-            <a href="https://www.facebook.com/sean.chua.908579" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-black dark:text-white flex items-center justify-center transition" title="Facebook">
-              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-              </svg>
-            </a>
-            <a href="mailto:chuaseanmanuel3@gmail.com" class="w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-black dark:text-white flex items-center justify-center transition" title="Email: chuaseanmanuel3@gmail.com">
-              <i data-lucide="mail" class="w-3.5 h-3.5"></i>
-            </a>
-            <a href="https://www.instagram.com/oni.seanti/" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-black dark:text-white flex items-center justify-center transition" title="Instagram">
-              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-              </svg>
-            </a>
-            <button id="copy-email-btn" class="w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-black dark:text-white flex items-center justify-center transition relative cursor-pointer" title="Copy Email">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              <span id="copy-email-tooltip" class="absolute left-1/2 -translate-x-1/2 -top-8 px-2 py-1 text-[10px] font-medium text-white dark:text-black bg-black dark:bg-white rounded opacity-0 pointer-events-none transition-opacity duration-150 whitespace-nowrap">
-                Copy email
-              </span>
-            </button>
-          </div>
-        </div>
-
-        <div class="border-t border-neutral-200 dark:border-neutral-800 my-3.5"></div>
-
-        <!-- Navigation Links -->
-        <nav class="space-y-1" id="sidebar-nav">
-          <button class="nav-link active w-full text-left cursor-pointer" data-view="home">
-            <i data-lucide="home" class="w-4 h-4"></i>
-            <span>Home</span>
-          </button>
-          <button class="nav-link w-full text-left open-modal-btn cursor-pointer" data-target="projects-modal">
-            <i data-lucide="folder" class="w-4 h-4"></i>
-            <span>Projects</span>
-          </button>
-          <button class="nav-link w-full text-left open-modal-btn cursor-pointer" data-target="skills-modal">
-            <i data-lucide="layers" class="w-4 h-4"></i>
-            <span>Tech Skills</span>
-          </button>
-          <button class="nav-link w-full text-left open-modal-btn cursor-pointer" data-target="certifications-modal">
-            <i data-lucide="award" class="w-4 h-4"></i>
-            <span>Certifications</span>
-          </button>
-          <button class="nav-link w-full text-left open-modal-btn cursor-pointer" data-target="feedback-modal">
-            <i data-lucide="message-square" class="w-4 h-4"></i>
-            <span>Feedback</span>
-          </button>
-          <button class="nav-link w-full text-left open-modal-btn cursor-pointer" data-target="about-modal">
-            <i data-lucide="user" class="w-4 h-4"></i>
-            <span>About</span>
-          </button>
-          <button class="nav-link w-full text-left open-modal-btn cursor-pointer" data-target="contact-modal">
-            <i data-lucide="mail" class="w-4 h-4"></i>
-            <span>Contact</span>
-          </button>
-        </nav>
-      </div>
-
-      <!-- Sidebar Footer: Theme Toggle + Copyright -->
-      <div class="pt-3 border-t border-neutral-200 dark:border-neutral-800 space-y-2.5">
-        <button class="theme-toggle-btn w-full flex items-center justify-between px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-medium text-neutral-800 dark:text-neutral-200 transition cursor-pointer">
-          <span class="flex items-center gap-2">
-            <i data-lucide="moon" class="w-3.5 h-3.5 hidden dark:inline"></i>
-            <i data-lucide="sun" class="w-3.5 h-3.5 dark:hidden"></i>
-            <span class="hidden dark:inline">Dark mode</span>
-            <span class="dark:hidden">Light mode</span>
-          </span>
-          <span class="text-[10px] text-neutral-500 dark:text-neutral-400">Theme</span>
-        </button>
-
-        <div class="flex items-center gap-2.5">
-          <div class="w-7 h-7 rounded-full bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shrink-0">
-            <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
-          </div>
-          <div>
-            <p class="text-[10px] text-neutral-500 dark:text-neutral-400 leading-tight">© 2026</p>
-            <p class="text-[10px] text-neutral-600 dark:text-neutral-400 leading-tight">Sean Manuel Chua. All rights reserved.</p>
-          </div>
-        </div>
-      </div>
-
-    </aside>
-
-    <!-- RIGHT MAIN CONTENT -->
-    <main class="canvas-bg flex-1 min-h-0 lg:h-screen lg:overflow-hidden flex flex-col p-3 sm:p-4 lg:px-5 lg:py-3.5 justify-between">
-      
-      <!-- Top Title Bar -->
-      <div class="shrink-0 flex items-center justify-between pb-2">
-        <div>
-          <h2 class="text-2xl sm:text-3xl xl:text-[34px] font-extrabold tracking-tight text-black dark:text-white leading-none">
-            Sean Manuel Chua
-          </h2>
-          <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1.5 leading-snug">
-            4th-year BSIT student building software applications with Java, Python, and JavaScript.
-          </p>
-        </div>
-        <button class="open-modal-btn hidden sm:inline-flex bg-black dark:bg-white hover:opacity-90 text-white dark:text-black text-xs font-semibold px-4 py-2.5 rounded-full items-center gap-1.5 transition cursor-pointer shrink-0" data-target="contact-modal">
-          <span>Get in touch</span>
-          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-        </button>
-      </div>
-
-      <!-- Tools Bar (Only User's Actual Inputs) -->
-      <div class="tools-shell rounded-2xl mb-2.5 shrink-0">
-        <div class="bg-white dark:bg-[#121212] rounded-xl px-3.5 py-2 flex items-center justify-between gap-4 overflow-x-auto">
-          <div class="border-r border-neutral-200 dark:border-neutral-800 pr-4 shrink-0">
-            <span class="block text-[9px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 leading-tight">TECH STACK</span>
-            <span class="block text-xs font-bold text-black dark:text-white leading-tight mt-0.5">Tools I work with</span>
-          </div>
-          <div class="flex items-center justify-around flex-1 gap-4 min-w-max text-xs font-semibold text-black dark:text-white">
-            <span class="inline-flex items-center gap-1.5">
-              <span class="w-4 h-4 rounded bg-black dark:bg-white text-white dark:text-black flex items-center justify-center"><i data-lucide="coffee" class="w-2.5 h-2.5"></i></span>
-              <span>Java</span>
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="w-4 h-4 rounded bg-black dark:bg-white text-white dark:text-black flex items-center justify-center"><i data-lucide="terminal" class="w-2.5 h-2.5"></i></span>
-              <span>Python</span>
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="w-4 h-4 rounded bg-black dark:bg-white text-white dark:text-black flex items-center justify-center text-[9px] font-bold">JS</span>
-              <span>JavaScript</span>
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-black dark:text-white shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8.5 2A3.5 3.5 0 0 0 5 5.5 3.5 3.5 0 0 0 8.5 9H12V2H8.5zm0 7A3.5 3.5 0 0 0 5 12.5 3.5 3.5 0 0 0 8.5 16H12V9H8.5zm0 7A3.5 3.5 0 0 0 5 19.5 3.5 3.5 0 0 0 8.5 23a3.5 3.5 0 0 0 3.5-3.5V16H8.5zm7-14H12v7h3.5A3.5 3.5 0 0 0 19 5.5 3.5 3.5 0 0 0 15.5 2zm0 7a3.5 3.5 0 0 0-3.5 3.5 3.5 3.5 0 0 0 3.5 3.5 3.5 3.5 0 0 0 3.5-3.5A3.5 3.5 0 0 0 15.5 9z"/>
-              </svg>
-              <span>Figma</span>
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="w-4 h-4 rounded bg-black dark:bg-white text-white dark:text-black flex items-center justify-center"><i data-lucide="palette" class="w-2.5 h-2.5"></i></span>
-              <span>Canva</span>
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="w-4 h-4 rounded bg-black dark:bg-white text-white dark:text-black flex items-center justify-center"><i data-lucide="code" class="w-2.5 h-2.5"></i></span>
-              <span>VS Code</span>
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-black dark:text-white shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-              </svg>
-              <span>Git &amp; GitHub</span>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Main Bento Grid (Symmetrical 6-3-3 Top / 3-3-6 Bottom) -->
-      <div class="bento-shell flex-1 min-h-0 rounded-[22px] grid grid-cols-1 md:grid-cols-12 md:grid-rows-2 gap-2.5 xl:gap-3 overflow-y-auto lg:overflow-hidden">
-
-        <!-- ROW 1, CARD 1 (6 cols): Projects (Skeleton Placeholders) -->
-        <div class="bento-card md:col-span-6 md:row-span-1 bg-white dark:bg-[#121212] rounded-2xl p-3.5 border border-neutral-200 dark:border-neutral-800 min-h-0 cursor-pointer open-modal-btn" data-target="projects-modal">
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 h-full items-stretch">
-            <div class="sm:col-span-5 flex flex-col justify-between">
-              <div>
+        <!-- Main Workspace -->
+        <div class="flex-1 flex flex-col min-w-0 lg:h-screen bg-[#ffffff] dark:bg-[#0a0a0a]">
+            <!-- Mobile Header -->
+            <div class="lg:hidden flex items-center justify-between px-5 py-3 border-b border-[#e5e5e5] dark:border-[#222222]">
+                <span class="text-sm font-semibold">Sean Manuel Chua</span>
                 <div class="flex items-center gap-2">
-                  <span class="w-7 h-7 rounded-lg bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shrink-0">
-                    <i data-lucide="folder" class="w-3.5 h-3.5"></i>
-                  </span>
-                  <h3 class="text-sm font-bold text-black dark:text-white">Projects</h3>
+                    <button type="button" class="theme-toggle-btn p-2 border border-[#e5e5e5] dark:border-[#222222]" aria-label="Switch theme">
+                        <span class="dark:hidden"><i data-lucide="moon" class="w-4 h-4"></i></span>
+                        <span class="hidden dark:inline"><i data-lucide="sun" class="w-4 h-4"></i></span>
+                    </button>
+                    <button id="mobile-menu-toggle" type="button" class="p-2 border border-[#e5e5e5] dark:border-[#222222]" aria-label="Open navigation">
+                        <i data-lucide="menu" class="w-4 h-4"></i>
+                    </button>
                 </div>
-                <p class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-2 leading-relaxed">
-                  Project entries pending input.
+            </div>
+
+            <!-- Page Header -->
+            <header id="top" class="px-6 lg:px-8 py-5 border-b border-[#e5e5e5] dark:border-[#222222] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
+                <div>
+                    <h1 class="text-[28px] leading-[1.15] tracking-[-0.025em] font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Sean Manuel Chua</h1>
+                    <p class="text-sm text-[#525252] dark:text-[#a3a3a3] mt-1">4th-year BSIT student in the Philippines building applications with Java, Python, and JavaScript.</p>
+                </div>
+                <button type="button" data-target="contact-modal" class="open-modal-btn px-4 py-2 text-sm font-medium bg-[#0a0a0a] text-[#ffffff] dark:bg-[#ffffff] dark:text-[#0a0a0a] hover:opacity-85 transition-opacity shrink-0 self-start sm:self-center">Write message</button>
+            </header>
+
+            <!-- Flat Hairline Two-Column Grid -->
+            <main class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12">
+                <!-- Left Column: About + Tech Skills -->
+                <div class="lg:col-span-5 lg:border-r border-[#e5e5e5] dark:border-[#222222] flex flex-col min-h-0">
+                    <!-- About -->
+                    <section id="about" class="px-6 lg:px-8 py-6 border-b border-[#e5e5e5] dark:border-[#222222]">
+                        <div class="flex items-center justify-between gap-4">
+                            <h2 class="text-lg font-semibold text-[#0a0a0a] dark:text-[#ffffff]">About</h2>
+                            <button type="button" data-target="about-modal" class="open-modal-btn text-xs text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] underline-offset-4 hover:underline">Read bio</button>
+                        </div>
+                        <p class="mt-3 text-sm text-[#525252] dark:text-[#d4d4d4] leading-relaxed">
+                            4th-year Bachelor of Science in Information Technology (BSIT) student in the Philippines. Building software applications with Java, Python, JavaScript, and web fundamentals. Focused on practical problem solving and clean code.
+                        </p>
+                        <dl class="mt-5 border-t border-[#e5e5e5] dark:border-[#222222] divide-y divide-[#e5e5e5] dark:divide-[#222222] text-sm">
+                            <div class="py-2.5 flex items-center justify-between gap-4">
+                                <dt class="text-[#525252] dark:text-[#a3a3a3]">Location</dt>
+                                <dd class="font-medium text-[#0a0a0a] dark:text-[#ffffff]">Philippines</dd>
+                            </div>
+                            <div class="py-2.5 flex items-center justify-between gap-4">
+                                <dt class="text-[#525252] dark:text-[#a3a3a3]">Email</dt>
+                                <dd class="font-medium text-[#0a0a0a] dark:text-[#ffffff] truncate">chuaseanmanuel3@gmail.com</dd>
+                            </div>
+                        </dl>
+                    </section>
+
+                    <!-- Tech Skills -->
+                    <section id="skills" class="flex-1 min-h-0 px-6 lg:px-8 py-6 border-b lg:border-b-0 border-[#e5e5e5] dark:border-[#222222] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-4">
+                                <h2 class="text-lg font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Tech Skills</h2>
+                                <button type="button" data-target="skills-modal" class="open-modal-btn text-xs text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] underline-offset-4 hover:underline">Full list</button>
+                            </div>
+                            <dl class="mt-4 border-t border-b border-[#e5e5e5] dark:border-[#222222] divide-y divide-[#e5e5e5] dark:divide-[#222222] text-sm">
+                                <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                                    <dt class="text-[#525252] dark:text-[#a3a3a3]">Languages</dt>
+                                    <dd class="font-medium text-[#0a0a0a] dark:text-[#ffffff]">Java, Python, JavaScript</dd>
+                                </div>
+                                <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                                    <dt class="text-[#525252] dark:text-[#a3a3a3]">Design Tools</dt>
+                                    <dd class="font-medium text-[#0a0a0a] dark:text-[#ffffff]">Figma, Canva</dd>
+                                </div>
+                                <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                                    <dt class="text-[#525252] dark:text-[#a3a3a3]">Development Tools</dt>
+                                    <dd class="font-medium text-[#0a0a0a] dark:text-[#ffffff]">VS Code, Git &amp; GitHub</dd>
+                                </div>
+                            </dl>
+                        </div>
+                        <p class="mt-4 text-xs text-[#525252] dark:text-[#a3a3a3]">7 listed tools across languages, design, and version control.</p>
+                    </section>
+                </div>
+
+                <!-- Right Column: Skeleton Sections for Unentered Items -->
+                <div class="lg:col-span-7 flex flex-col min-h-0">
+                    <!-- Projects -->
+                    <section id="projects" class="flex-1 min-h-0 px-6 lg:px-8 py-6 border-b border-[#e5e5e5] dark:border-[#222222] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-4">
+                                <h2 class="text-lg font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Projects</h2>
+                                <button type="button" data-target="projects-modal" class="open-modal-btn text-xs text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] underline-offset-4 hover:underline">Open view</button>
+                            </div>
+                            <ul class="mt-4 border-t border-b border-[#e5e5e5] dark:border-[#222222] divide-y divide-[#e5e5e5] dark:divide-[#222222]" aria-label="Projects loading skeleton">
+                                <li class="py-4 open-modal-btn cursor-pointer" data-target="projects-modal">
+                                    <div class="flex items-center justify-between gap-4 mb-2.5">
+                                        <div class="skeleton-bar h-3.5 w-44"></div>
+                                        <div class="skeleton-bar h-3 w-16"></div>
+                                    </div>
+                                    <div class="skeleton-bar h-2.5 w-11/12"></div>
+                                </li>
+                                <li class="py-4 open-modal-btn cursor-pointer" data-target="projects-modal">
+                                    <div class="flex items-center justify-between gap-4 mb-2.5">
+                                        <div class="skeleton-bar h-3.5 w-52"></div>
+                                        <div class="skeleton-bar h-3 w-14"></div>
+                                    </div>
+                                    <div class="skeleton-bar h-2.5 w-4/5"></div>
+                                </li>
+                                <li class="py-4 open-modal-btn cursor-pointer" data-target="projects-modal">
+                                    <div class="flex items-center justify-between gap-4 mb-2.5">
+                                        <div class="skeleton-bar h-3.5 w-36"></div>
+                                        <div class="skeleton-bar h-3 w-16"></div>
+                                    </div>
+                                    <div class="skeleton-bar h-2.5 w-5/6"></div>
+                                </li>
+                                <li class="py-4 open-modal-btn cursor-pointer" data-target="projects-modal">
+                                    <div class="flex items-center justify-between gap-4 mb-2.5">
+                                        <div class="skeleton-bar h-3.5 w-48"></div>
+                                        <div class="skeleton-bar h-3 w-12"></div>
+                                    </div>
+                                    <div class="skeleton-bar h-2.5 w-3/4"></div>
+                                </li>
+                            </ul>
+                        </div>
+                        <p class="mt-4 text-xs text-[#525252] dark:text-[#a3a3a3]">Project entries will appear here once added.</p>
+                    </section>
+
+                    <!-- Bottom Hairline Split: Certifications + Feedback -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 shrink-0">
+                        <!-- Certifications -->
+                        <section id="certifications" class="px-6 lg:px-8 py-6 border-b sm:border-b-0 sm:border-r border-[#e5e5e5] dark:border-[#222222]">
+                            <div class="flex items-center justify-between gap-4">
+                                <h2 class="text-lg font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Certifications</h2>
+                                <button type="button" data-target="certifications-modal" class="open-modal-btn text-xs text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] underline-offset-4 hover:underline">Open view</button>
+                            </div>
+                            <ul class="mt-4 border-t border-[#e5e5e5] dark:border-[#222222] divide-y divide-[#e5e5e5] dark:divide-[#222222]" aria-label="Certifications loading skeleton">
+                                <li class="py-3 open-modal-btn cursor-pointer" data-target="certifications-modal">
+                                    <div class="skeleton-bar h-3 w-4/5 mb-2"></div>
+                                    <div class="skeleton-bar h-2.5 w-1/2"></div>
+                                </li>
+                                <li class="py-3 open-modal-btn cursor-pointer" data-target="certifications-modal">
+                                    <div class="skeleton-bar h-3 w-3/4 mb-2"></div>
+                                    <div class="skeleton-bar h-2.5 w-2/5"></div>
+                                </li>
+                            </ul>
+                        </section>
+
+                        <!-- Feedback -->
+                        <section id="feedback" class="px-6 lg:px-8 py-6">
+                            <div class="flex items-center justify-between gap-4">
+                                <h2 class="text-lg font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Feedback</h2>
+                                <button type="button" data-target="feedback-modal" class="open-modal-btn text-xs text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] underline-offset-4 hover:underline">Open view</button>
+                            </div>
+                            <ul class="mt-4 border-t border-[#e5e5e5] dark:border-[#222222] divide-y divide-[#e5e5e5] dark:divide-[#222222]" aria-label="Feedback loading skeleton">
+                                <li class="py-3 open-modal-btn cursor-pointer" data-target="feedback-modal">
+                                    <div class="skeleton-bar h-3 w-11/12 mb-2"></div>
+                                    <div class="skeleton-bar h-2.5 w-1/3"></div>
+                                </li>
+                                <li class="py-3 open-modal-btn cursor-pointer" data-target="feedback-modal">
+                                    <div class="skeleton-bar h-3 w-5/6 mb-2"></div>
+                                    <div class="skeleton-bar h-2.5 w-2/5"></div>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Projects Modal -->
+    <div id="projects-modal" class="modal-overlay fixed inset-0 z-50 hidden opacity-0 items-center justify-center bg-[#0a0a0a]/70 p-4 transition-opacity duration-150" role="dialog" aria-modal="true" aria-labelledby="projects-modal-title">
+        <div class="transform scale-95 transition-transform duration-150 w-full max-w-xl bg-[#ffffff] dark:bg-[#0a0a0a] border border-[#e5e5e5] dark:border-[#222222]">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-[#e5e5e5] dark:border-[#222222]">
+                <h3 id="projects-modal-title" class="font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Projects</h3>
+                <button type="button" class="close-modal-btn p-1.5 text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff]" aria-label="Close">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <ul class="border-t border-b border-[#e5e5e5] dark:border-[#222222] divide-y divide-[#e5e5e5] dark:divide-[#222222]">
+                    <li class="py-4">
+                        <div class="skeleton-bar h-4 w-48 mb-2.5"></div>
+                        <div class="skeleton-bar h-3 w-full mb-1.5"></div>
+                        <div class="skeleton-bar h-3 w-4/5"></div>
+                    </li>
+                    <li class="py-4">
+                        <div class="skeleton-bar h-4 w-56 mb-2.5"></div>
+                        <div class="skeleton-bar h-3 w-11/12 mb-1.5"></div>
+                        <div class="skeleton-bar h-3 w-3/4"></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div id="about-modal" class="modal-overlay fixed inset-0 z-50 hidden opacity-0 items-center justify-center bg-[#0a0a0a]/70 p-4 transition-opacity duration-150" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
+        <div class="transform scale-95 transition-transform duration-150 w-full max-w-lg bg-[#ffffff] dark:bg-[#0a0a0a] border border-[#e5e5e5] dark:border-[#222222]">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-[#e5e5e5] dark:border-[#222222]">
+                <h3 id="about-modal-title" class="font-semibold text-[#0a0a0a] dark:text-[#ffffff]">About Sean Manuel Chua</h3>
+                <button type="button" class="close-modal-btn p-1.5 text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff]" aria-label="Close">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-5">
+                <div class="flex items-center gap-4">
+                    <img src="assets/images/profile.jpg" alt="Sean Manuel Chua" class="w-16 h-16 object-cover border border-[#e5e5e5] dark:border-[#222222]" />
+                    <div>
+                        <p class="font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Sean Manuel Chua</p>
+                        <p class="text-xs text-[#525252] dark:text-[#a3a3a3] mt-0.5">4th-Year BSIT Student &middot; Philippines</p>
+                    </div>
+                </div>
+                <p class="text-sm text-[#525252] dark:text-[#d4d4d4] leading-relaxed">
+                    4th-year Bachelor of Science in Information Technology (BSIT) student in the Philippines. Building software applications with Java, Python, JavaScript, and web fundamentals. Focused on practical problem solving and clean code.
                 </p>
-              </div>
-              <span class="text-[11px] font-medium text-neutral-400 dark:text-neutral-500 hidden sm:inline-block">Placeholder slots</span>
             </div>
+        </div>
+    </div>
 
-            <div class="sm:col-span-7 flex flex-col gap-2 justify-between min-h-0">
-              <!-- Top Skeleton Preview Frame -->
-              <div class="flex-1 min-h-0 bg-neutral-950 dark:bg-black rounded-xl border border-neutral-800 p-2.5 flex flex-col justify-between overflow-hidden">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="space-y-1.5 flex-1">
-                    <div class="h-3 w-3/4 rounded bg-neutral-800 animate-pulse"></div>
-                    <div class="h-2 w-1/2 rounded bg-neutral-900 animate-pulse"></div>
-                  </div>
-                  <span class="px-2 py-0.5 rounded-full bg-white text-black text-[8px] font-semibold shrink-0">Placeholder</span>
+    <!-- Tech Skills Modal -->
+    <div id="skills-modal" class="modal-overlay fixed inset-0 z-50 hidden opacity-0 items-center justify-center bg-[#0a0a0a]/70 p-4 transition-opacity duration-150" role="dialog" aria-modal="true" aria-labelledby="skills-modal-title">
+        <div class="transform scale-95 transition-transform duration-150 w-full max-w-lg bg-[#ffffff] dark:bg-[#0a0a0a] border border-[#e5e5e5] dark:border-[#222222]">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-[#e5e5e5] dark:border-[#222222]">
+                <h3 id="skills-modal-title" class="font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Tech Skills</h3>
+                <button type="button" class="close-modal-btn p-1.5 text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff]" aria-label="Close">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <dl class="border-t border-b border-[#e5e5e5] dark:border-[#222222] divide-y divide-[#e5e5e5] dark:divide-[#222222] text-sm">
+                    <div class="py-3.5 flex items-center justify-between gap-4">
+                        <dt class="text-[#525252] dark:text-[#a3a3a3]">Languages</dt>
+                        <dd class="font-medium text-[#0a0a0a] dark:text-[#ffffff]">Java, Python, JavaScript</dd>
+                    </div>
+                    <div class="py-3.5 flex items-center justify-between gap-4">
+                        <dt class="text-[#525252] dark:text-[#a3a3a3]">Design Tools</dt>
+                        <dd class="font-medium text-[#0a0a0a] dark:text-[#ffffff]">Figma, Canva</dd>
+                    </div>
+                    <div class="py-3.5 flex items-center justify-between gap-4">
+                        <dt class="text-[#525252] dark:text-[#a3a3a3]">Development Tools</dt>
+                        <dd class="font-medium text-[#0a0a0a] dark:text-[#ffffff]">VS Code, Git &amp; GitHub</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certifications Modal -->
+    <div id="certifications-modal" class="modal-overlay fixed inset-0 z-50 hidden opacity-0 items-center justify-center bg-[#0a0a0a]/70 p-4 transition-opacity duration-150" role="dialog" aria-modal="true" aria-labelledby="certs-modal-title">
+        <div class="transform scale-95 transition-transform duration-150 w-full max-w-lg bg-[#ffffff] dark:bg-[#0a0a0a] border border-[#e5e5e5] dark:border-[#222222]">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-[#e5e5e5] dark:border-[#222222]">
+                <h3 id="certs-modal-title" class="font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Certifications</h3>
+                <button type="button" class="close-modal-btn p-1.5 text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff]" aria-label="Close">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <ul class="border-t border-b border-[#e5e5e5] dark:border-[#222222] divide-y divide-[#e5e5e5] dark:divide-[#222222]">
+                    <li class="py-4">
+                        <div class="skeleton-bar h-3.5 w-3/4 mb-2"></div>
+                        <div class="skeleton-bar h-2.5 w-1/2"></div>
+                    </li>
+                    <li class="py-4">
+                        <div class="skeleton-bar h-3.5 w-2/3 mb-2"></div>
+                        <div class="skeleton-bar h-2.5 w-2/5"></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div id="feedback-modal" class="modal-overlay fixed inset-0 z-50 hidden opacity-0 items-center justify-center bg-[#0a0a0a]/70 p-4 transition-opacity duration-150" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title">
+        <div class="transform scale-95 transition-transform duration-150 w-full max-w-lg bg-[#ffffff] dark:bg-[#0a0a0a] border border-[#e5e5e5] dark:border-[#222222]">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-[#e5e5e5] dark:border-[#222222]">
+                <h3 id="feedback-modal-title" class="font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Feedback</h3>
+                <button type="button" class="close-modal-btn p-1.5 text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff]" aria-label="Close">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <ul class="border-t border-b border-[#e5e5e5] dark:border-[#222222] divide-y divide-[#e5e5e5] dark:divide-[#222222]">
+                    <li class="py-4">
+                        <div class="skeleton-bar h-3 w-full mb-2"></div>
+                        <div class="skeleton-bar h-3 w-4/5 mb-2"></div>
+                        <div class="skeleton-bar h-2.5 w-1/3"></div>
+                    </li>
+                    <li class="py-4">
+                        <div class="skeleton-bar h-3 w-11/12 mb-2"></div>
+                        <div class="skeleton-bar h-2.5 w-2/5"></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="modal-overlay fixed inset-0 z-50 hidden opacity-0 items-center justify-center bg-[#0a0a0a]/70 p-4 transition-opacity duration-150" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+        <div class="transform scale-95 transition-transform duration-150 w-full max-w-lg bg-[#ffffff] dark:bg-[#0a0a0a] border border-[#e5e5e5] dark:border-[#222222]">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-[#e5e5e5] dark:border-[#222222]">
+                <h3 id="contact-modal-title" class="font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Contact Sean Manuel Chua</h3>
+                <button type="button" class="close-modal-btn p-1.5 text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff]" aria-label="Close">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form id="contact-form" class="p-6 space-y-4">
+                <div>
+                    <label for="sender-name" class="block text-xs font-medium text-[#525252] dark:text-[#a3a3a3] mb-1.5">Name</label>
+                    <input id="sender-name" type="text" required class="w-full px-3 py-2 text-sm bg-[#ffffff] dark:bg-[#0a0a0a] border border-[#e5e5e5] dark:border-[#222222] text-[#0a0a0a] dark:text-[#ffffff] focus:border-[#0a0a0a] dark:focus:border-[#ffffff] outline-none" />
                 </div>
-                <div class="grid grid-cols-3 gap-1.5 mt-2">
-                  <div class="bg-neutral-900 border border-neutral-800 rounded px-1.5 py-2">
-                    <div class="h-2 w-2/3 rounded bg-neutral-800 animate-pulse"></div>
-                  </div>
-                  <div class="bg-neutral-900 border border-neutral-800 rounded px-1.5 py-2">
-                    <div class="h-2 w-2/3 rounded bg-neutral-800 animate-pulse"></div>
-                  </div>
-                  <div class="bg-neutral-900 border border-neutral-800 rounded px-1.5 py-2">
-                    <div class="h-2 w-2/3 rounded bg-neutral-800 animate-pulse"></div>
-                  </div>
+                <div>
+                    <label for="sender-email" class="block text-xs font-medium text-[#525252] dark:text-[#a3a3a3] mb-1.5">Email</label>
+                    <input id="sender-email" type="email" required class="w-full px-3 py-2 text-sm bg-[#ffffff] dark:bg-[#0a0a0a] border border-[#e5e5e5] dark:border-[#222222] text-[#0a0a0a] dark:text-[#ffffff] focus:border-[#0a0a0a] dark:focus:border-[#ffffff] outline-none" />
                 </div>
-              </div>
-
-              <!-- Bottom Skeleton Browser Frame -->
-              <div class="flex-1 min-h-0 bg-neutral-50 dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-2 flex flex-col justify-between overflow-hidden">
-                <div class="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 pb-1">
-                  <div class="flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-neutral-300 dark:bg-neutral-700"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-neutral-300 dark:bg-neutral-700"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-neutral-300 dark:bg-neutral-700"></span>
-                  </div>
-                  <span class="px-2 py-0.5 rounded-full bg-black dark:bg-white text-white dark:text-black text-[7.5px] font-semibold">Placeholder</span>
+                <div>
+                    <label for="sender-message" class="block text-xs font-medium text-[#525252] dark:text-[#a3a3a3] mb-1.5">Message</label>
+                    <textarea id="sender-message" rows="3" required class="w-full px-3 py-2 text-sm bg-[#ffffff] dark:bg-[#0a0a0a] border border-[#e5e5e5] dark:border-[#222222] text-[#0a0a0a] dark:text-[#ffffff] focus:border-[#0a0a0a] dark:focus:border-[#ffffff] outline-none resize-none"></textarea>
                 </div>
-                <div class="grid grid-cols-12 gap-2 items-center flex-1 pt-1.5">
-                  <div class="col-span-7 space-y-1.5">
-                    <div class="h-3 w-5/6 skeleton-bar"></div>
-                    <div class="h-2 w-3/5 skeleton-bar"></div>
-                  </div>
-                  <div class="col-span-5 h-full min-h-[34px] skeleton-bar rounded-md"></div>
+                <div id="form-feedback" class="hidden p-3 text-xs border border-[#e5e5e5] dark:border-[#222222]"></div>
+                <div class="flex items-center justify-between pt-2">
+                    <span class="text-xs text-[#525252] dark:text-[#a3a3a3]">chuaseanmanuel3@gmail.com</span>
+                    <button id="submit-btn" type="submit" class="px-4 py-2 text-sm font-medium bg-[#0a0a0a] text-[#ffffff] dark:bg-[#ffffff] dark:text-[#0a0a0a] hover:opacity-85 transition-opacity">Send</button>
                 </div>
-              </div>
-            </div>
-          </div>
+            </form>
         </div>
-
-        <!-- ROW 1, CARD 2 (3 cols): About (User Input Only) -->
-        <div class="bento-card md:col-span-3 md:row-span-1 bg-white dark:bg-[#121212] rounded-2xl p-3.5 border border-neutral-200 dark:border-neutral-800 flex flex-col justify-between min-h-0 cursor-pointer open-modal-btn" data-target="about-modal">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shrink-0">
-                <i data-lucide="user" class="w-3.5 h-3.5"></i>
-              </span>
-              <h3 class="text-sm font-bold text-black dark:text-white">About</h3>
-            </div>
-            <p class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-1.5 leading-snug">
-              4th-year BSIT student based in the Philippines.
-            </p>
-          </div>
-
-          <!-- 3 Fanned Monochrome Cards -->
-          <div class="relative h-28 xl:h-32 flex items-center justify-center my-auto shrink-0">
-            <div class="absolute -rotate-12 -translate-x-8 bg-white dark:bg-neutral-900 p-1 rounded-xl border border-neutral-200 dark:border-neutral-800 w-18 h-22 xl:w-20 xl:h-24">
-              <div class="w-full h-full rounded-lg bg-neutral-200 dark:bg-neutral-800"></div>
-            </div>
-            <div class="absolute rotate-12 translate-x-8 bg-white dark:bg-neutral-900 p-1 rounded-xl border border-neutral-200 dark:border-neutral-800 w-18 h-22 xl:w-20 xl:h-24">
-              <div class="w-full h-full rounded-lg bg-neutral-300 dark:bg-neutral-700"></div>
-            </div>
-            <div class="relative z-10 -rotate-2 bg-white dark:bg-neutral-900 p-1 rounded-xl border border-neutral-300 dark:border-neutral-700 shadow-md w-22 h-26 xl:w-24 xl:h-28 overflow-hidden">
-              <img src="assets/images/profile.jpg" alt="Sean Manuel Chua" class="w-full h-full object-cover object-top rounded-lg" />
-            </div>
-          </div>
-        </div>
-
-        <!-- ROW 1, CARD 3 (3 cols): Builds (Skeleton Placeholders) -->
-        <div class="bento-card md:col-span-3 md:row-span-1 bg-white dark:bg-[#121212] rounded-2xl p-3.5 border border-neutral-200 dark:border-neutral-800 flex flex-col justify-between min-h-0 cursor-pointer open-modal-btn" data-target="projects-modal">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shrink-0">
-                <i data-lucide="box" class="w-3.5 h-3.5"></i>
-              </span>
-              <h3 class="text-sm font-bold text-black dark:text-white">Builds</h3>
-            </div>
-            <p class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-1.5 leading-snug">
-              Side builds &amp; prototypes placeholder.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 my-auto pt-2 shrink-0">
-            <div class="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2 py-2.5 flex items-center justify-between gap-1.5">
-              <div class="h-2.5 flex-1 skeleton-bar"></div>
-              <span class="w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-600 shrink-0"></span>
-            </div>
-            <div class="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2 py-2.5 flex items-center justify-between gap-1.5">
-              <div class="h-2.5 flex-1 skeleton-bar"></div>
-              <span class="w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-600 shrink-0"></span>
-            </div>
-            <div class="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2 py-2.5 flex items-center justify-between gap-1.5">
-              <div class="h-2.5 flex-1 skeleton-bar"></div>
-              <span class="w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-600 shrink-0"></span>
-            </div>
-            <div class="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2 py-2.5 flex items-center justify-between gap-1.5">
-              <div class="h-2.5 flex-1 skeleton-bar"></div>
-              <span class="w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-600 shrink-0"></span>
-            </div>
-            <div class="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2 py-2.5 flex items-center justify-between gap-1.5">
-              <div class="h-2.5 flex-1 skeleton-bar"></div>
-              <span class="w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-600 shrink-0"></span>
-            </div>
-            <div class="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg px-2 py-2.5 flex items-center justify-between gap-1.5">
-              <div class="h-2.5 flex-1 skeleton-bar"></div>
-              <span class="w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-600 shrink-0"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- ROW 2, CARD 4 (3 cols): Credentials (Placeholder) -->
-        <div class="bento-card md:col-span-3 md:row-span-1 bg-white dark:bg-[#121212] rounded-2xl p-3.5 border border-neutral-200 dark:border-neutral-800 flex flex-col justify-between min-h-0 cursor-pointer open-modal-btn" data-target="certifications-modal">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shrink-0">
-                <i data-lucide="award" class="w-3.5 h-3.5"></i>
-              </span>
-              <h3 class="text-sm font-bold text-black dark:text-white">Credentials</h3>
-            </div>
-            <p class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-1.5 leading-snug">
-              Certifications &amp; milestones placeholder.
-            </p>
-          </div>
-
-          <div class="flex flex-col items-center justify-center my-auto pt-1 shrink-0">
-            <div class="w-20 h-20 xl:w-24 xl:h-24 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 flex items-center justify-center relative">
-              <div class="w-14 h-14 xl:w-16 xl:h-16 rounded-full border border-dashed border-neutral-400 dark:border-neutral-600 flex items-center justify-center text-neutral-500 dark:text-neutral-400">
-                <i data-lucide="award" class="w-7 h-7"></i>
-              </div>
-            </div>
-            <span class="bg-black dark:bg-white text-white dark:text-black text-[10px] font-semibold px-3 py-1 rounded-full inline-flex items-center gap-1.5 -mt-3 relative z-10">
-              <span>Credential Placeholder</span>
-            </span>
-          </div>
-        </div>
-
-        <!-- ROW 2, CARD 5 (3 cols): Services (Skeleton Rows) -->
-        <div class="bento-card md:col-span-3 md:row-span-1 bg-white dark:bg-[#121212] rounded-2xl p-3.5 border border-neutral-200 dark:border-neutral-800 flex flex-col justify-between min-h-0 cursor-pointer open-modal-btn" data-target="skills-modal">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shrink-0">
-                <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-              </span>
-              <h3 class="text-sm font-bold text-black dark:text-white">Services</h3>
-            </div>
-            <p class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-1 leading-snug">
-              Capabilities placeholder.
-            </p>
-          </div>
-
-          <div class="divide-y divide-neutral-200 dark:divide-neutral-800 mt-1">
-            <div class="flex items-center justify-between gap-2 py-1.5">
-              <span class="flex items-center gap-2 flex-1 min-w-0">
-                <span class="w-5 h-5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 flex items-center justify-center shrink-0"><i data-lucide="minus" class="w-3 h-3"></i></span>
-                <span class="h-2.5 w-2/3 skeleton-bar"></span>
-              </span>
-              <span class="h-2 w-8 skeleton-bar shrink-0"></span>
-            </div>
-            <div class="flex items-center justify-between gap-2 py-1.5">
-              <span class="flex items-center gap-2 flex-1 min-w-0">
-                <span class="w-5 h-5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 flex items-center justify-center shrink-0"><i data-lucide="minus" class="w-3 h-3"></i></span>
-                <span class="h-2.5 w-3/4 skeleton-bar"></span>
-              </span>
-              <span class="h-2 w-8 skeleton-bar shrink-0"></span>
-            </div>
-            <div class="flex items-center justify-between gap-2 py-1.5">
-              <span class="flex items-center gap-2 flex-1 min-w-0">
-                <span class="w-5 h-5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 flex items-center justify-center shrink-0"><i data-lucide="minus" class="w-3 h-3"></i></span>
-                <span class="h-2.5 w-1/2 skeleton-bar"></span>
-              </span>
-              <span class="h-2 w-8 skeleton-bar shrink-0"></span>
-            </div>
-            <div class="flex items-center justify-between gap-2 py-1.5">
-              <span class="flex items-center gap-2 flex-1 min-w-0">
-                <span class="w-5 h-5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 flex items-center justify-center shrink-0"><i data-lucide="minus" class="w-3 h-3"></i></span>
-                <span class="h-2.5 w-2/3 skeleton-bar"></span>
-              </span>
-              <span class="h-2 w-8 skeleton-bar shrink-0"></span>
-            </div>
-            <div class="flex items-center justify-between gap-2 py-1.5">
-              <span class="flex items-center gap-2 flex-1 min-w-0">
-                <span class="w-5 h-5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 flex items-center justify-center shrink-0"><i data-lucide="minus" class="w-3 h-3"></i></span>
-                <span class="h-2.5 w-3/5 skeleton-bar"></span>
-              </span>
-              <span class="h-2 w-8 skeleton-bar shrink-0"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- ROW 2, CARD 6 (6 cols): Feedback (Skeleton Placeholders) -->
-        <div class="bento-card md:col-span-6 md:row-span-1 bg-white dark:bg-[#121212] rounded-2xl p-3.5 border border-neutral-200 dark:border-neutral-800 min-h-0 cursor-pointer open-modal-btn" data-target="feedback-modal">
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 h-full items-stretch">
-            <div class="sm:col-span-5 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="w-7 h-7 rounded-lg bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shrink-0">
-                    <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
-                  </span>
-                  <h3 class="text-sm font-bold text-black dark:text-white">Feedback</h3>
-                </div>
-                <p class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-2 leading-relaxed">
-                  Endorsements &amp; reviews placeholder.
-                </p>
-              </div>
-              <span class="text-[11px] font-medium text-neutral-400 dark:text-neutral-500 hidden sm:inline-block">Placeholder slots</span>
-            </div>
-
-            <div class="sm:col-span-7 flex flex-col justify-between gap-1.5 min-h-0">
-              <div class="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl px-2.5 py-2 space-y-1.5">
-                <div class="h-2.5 w-1/3 skeleton-bar"></div>
-                <div class="h-2 w-full skeleton-bar"></div>
-                <div class="h-2 w-1/2 skeleton-bar"></div>
-              </div>
-
-              <div class="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl px-2.5 py-2 space-y-1.5">
-                <div class="h-2.5 w-2/5 skeleton-bar"></div>
-                <div class="h-2 w-11/12 skeleton-bar"></div>
-                <div class="h-2 w-2/5 skeleton-bar"></div>
-              </div>
-
-              <div class="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl px-2.5 py-2 space-y-1.5">
-                <div class="h-2.5 w-1/3 skeleton-bar"></div>
-                <div class="h-2 w-5/6 skeleton-bar"></div>
-                <div class="h-2 w-1/2 skeleton-bar"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </main>
-
-  </div>
-
-  <!-- ==================== MODALS SECTION ==================== -->
-
-  <!-- 1. PROJECTS MODAL (Placeholder Slots) -->
-  <div id="projects-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 hidden opacity-0 transition-opacity duration-150">
-    <div class="bg-white dark:bg-[#121212] rounded-2xl max-w-3xl w-full max-h-[85vh] overflow-y-auto p-5 sm:p-6 shadow-xl relative transform scale-95 transition-transform duration-150 border border-neutral-200 dark:border-neutral-800">
-      
-      <div class="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800 mb-4">
-        <div>
-          <h3 class="text-lg font-bold text-black dark:text-white">Projects</h3>
-          <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">Project entries pending input</p>
-        </div>
-        <button class="close-modal-btn p-1.5 text-neutral-500 hover:text-black dark:hover:text-white rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer" aria-label="Close modal">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="divide-y divide-neutral-200 dark:divide-neutral-800">
-        <div class="py-4 space-y-2">
-          <div class="flex items-center justify-between">
-            <h4 class="font-bold text-black dark:text-white text-sm">Project Placeholder 1</h4>
-            <span class="text-[10px] font-medium text-neutral-600 dark:text-neutral-300 bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 rounded">Placeholder</span>
-          </div>
-          <div class="h-2.5 w-full skeleton-bar"></div>
-          <div class="h-2.5 w-4/5 skeleton-bar"></div>
-        </div>
-
-        <div class="py-4 space-y-2">
-          <div class="flex items-center justify-between">
-            <h4 class="font-bold text-black dark:text-white text-sm">Project Placeholder 2</h4>
-            <span class="text-[10px] font-medium text-neutral-600 dark:text-neutral-300 bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 rounded">Placeholder</span>
-          </div>
-          <div class="h-2.5 w-full skeleton-bar"></div>
-          <div class="h-2.5 w-3/4 skeleton-bar"></div>
-        </div>
-
-        <div class="py-4 space-y-2">
-          <div class="flex items-center justify-between">
-            <h4 class="font-bold text-black dark:text-white text-sm">Project Placeholder 3</h4>
-            <span class="text-[10px] font-medium text-neutral-600 dark:text-neutral-300 bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 rounded">Placeholder</span>
-          </div>
-          <div class="h-2.5 w-full skeleton-bar"></div>
-          <div class="h-2.5 w-2/3 skeleton-bar"></div>
-        </div>
-      </div>
-
     </div>
-  </div>
-
-  <!-- 2. ABOUT MODAL (User Inputs Only) -->
-  <div id="about-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 hidden opacity-0 transition-opacity duration-150">
-    <div class="bg-white dark:bg-[#121212] rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-5 sm:p-6 shadow-xl relative transform scale-95 transition-transform duration-150 border border-neutral-200 dark:border-neutral-800">
-      
-      <div class="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800 mb-4">
-        <div>
-          <h3 class="text-lg font-bold text-black dark:text-white">About Me</h3>
-          <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">Sean Manuel Chua · Philippines</p>
-        </div>
-        <button class="close-modal-btn p-1.5 text-neutral-500 hover:text-black dark:hover:text-white rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer" aria-label="Close modal">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="space-y-3.5 text-neutral-700 dark:text-neutral-300 text-xs sm:text-sm leading-relaxed">
-        <p>
-          I am a 4th-year Bachelor of Science in Information Technology (BSIT) student in the Philippines.
-        </p>
-        <p>
-          Building software applications with Java, Python, JavaScript, and web fundamentals. Focused on practical problem solving and clean code.
-        </p>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- 3. TECH SKILLS MODAL (Exact User Inputs Only) -->
-  <div id="skills-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 hidden opacity-0 transition-opacity duration-150">
-    <div class="bg-white dark:bg-[#121212] rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-5 sm:p-6 shadow-xl relative transform scale-95 transition-transform duration-150 border border-neutral-200 dark:border-neutral-800">
-      
-      <div class="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800 mb-4">
-        <div>
-          <h3 class="text-lg font-bold text-black dark:text-white">Tech Skills</h3>
-          <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">Programming languages, design software, and development tools</p>
-        </div>
-        <button class="close-modal-btn p-1.5 text-neutral-500 hover:text-black dark:hover:text-white rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer" aria-label="Close modal">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="space-y-4">
-        <div>
-          <h4 class="text-xs font-bold text-neutral-600 dark:text-neutral-300 mb-2">Languages</h4>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-900 text-black dark:text-white border border-neutral-200 dark:border-neutral-800">Java</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-900 text-black dark:text-white border border-neutral-200 dark:border-neutral-800">Python</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-900 text-black dark:text-white border border-neutral-200 dark:border-neutral-800">JavaScript</span>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="text-xs font-bold text-neutral-600 dark:text-neutral-300 mb-2">Design Tools</h4>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-900 text-black dark:text-white border border-neutral-200 dark:border-neutral-800">Figma</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-900 text-black dark:text-white border border-neutral-200 dark:border-neutral-800">Canva</span>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="text-xs font-bold text-neutral-600 dark:text-neutral-300 mb-2">Development Tools</h4>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-900 text-black dark:text-white border border-neutral-200 dark:border-neutral-800">VS Code</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-900 text-black dark:text-white border border-neutral-200 dark:border-neutral-800">Git &amp; GitHub</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- 4. CERTIFICATIONS MODAL (Placeholder Slots) -->
-  <div id="certifications-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 hidden opacity-0 transition-opacity duration-150">
-    <div class="bg-white dark:bg-[#121212] rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-5 sm:p-6 shadow-xl relative transform scale-95 transition-transform duration-150 border border-neutral-200 dark:border-neutral-800">
-      
-      <div class="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800 mb-4">
-        <div>
-          <h3 class="text-lg font-bold text-black dark:text-white">Certifications</h3>
-          <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">Certification entries pending input</p>
-        </div>
-        <button class="close-modal-btn p-1.5 text-neutral-500 hover:text-black dark:hover:text-white rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer" aria-label="Close modal">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="divide-y divide-neutral-200 dark:divide-neutral-800">
-        <div class="py-4 space-y-2">
-          <div class="flex items-center justify-between">
-            <h4 class="font-bold text-sm text-black dark:text-white">Certification Placeholder 1</h4>
-            <span class="text-[10px] font-medium text-neutral-600 dark:text-neutral-300 bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 rounded">Placeholder</span>
-          </div>
-          <div class="h-2.5 w-1/2 skeleton-bar"></div>
-          <div class="h-2.5 w-5/6 skeleton-bar"></div>
-        </div>
-
-        <div class="py-4 space-y-2">
-          <div class="flex items-center justify-between">
-            <h4 class="font-bold text-sm text-black dark:text-white">Certification Placeholder 2</h4>
-            <span class="text-[10px] font-medium text-neutral-600 dark:text-neutral-300 bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 rounded">Placeholder</span>
-          </div>
-          <div class="h-2.5 w-1/2 skeleton-bar"></div>
-          <div class="h-2.5 w-4/5 skeleton-bar"></div>
-        </div>
-
-        <div class="py-4 space-y-2">
-          <div class="flex items-center justify-between">
-            <h4 class="font-bold text-sm text-black dark:text-white">Certification Placeholder 3</h4>
-            <span class="text-[10px] font-medium text-neutral-600 dark:text-neutral-300 bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 rounded">Placeholder</span>
-          </div>
-          <div class="h-2.5 w-2/5 skeleton-bar"></div>
-          <div class="h-2.5 w-3/4 skeleton-bar"></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- 5. FEEDBACK MODAL (Placeholder Slots) -->
-  <div id="feedback-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 hidden opacity-0 transition-opacity duration-150">
-    <div class="bg-white dark:bg-[#121212] rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-5 sm:p-6 shadow-xl relative transform scale-95 transition-transform duration-150 border border-neutral-200 dark:border-neutral-800">
-      
-      <div class="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800 mb-4">
-        <div>
-          <h3 class="text-lg font-bold text-black dark:text-white">Feedback</h3>
-          <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">Feedback entries pending input</p>
-        </div>
-        <button class="close-modal-btn p-1.5 text-neutral-500 hover:text-black dark:hover:text-white rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer" aria-label="Close modal">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="divide-y divide-neutral-200 dark:divide-neutral-800">
-        <div class="py-4 space-y-2">
-          <h4 class="font-bold text-sm text-black dark:text-white">Feedback Placeholder 1</h4>
-          <div class="h-2.5 w-full skeleton-bar"></div>
-          <div class="h-2.5 w-4/5 skeleton-bar"></div>
-          <div class="h-2 w-1/3 skeleton-bar"></div>
-        </div>
-
-        <div class="py-4 space-y-2">
-          <h4 class="font-bold text-sm text-black dark:text-white">Feedback Placeholder 2</h4>
-          <div class="h-2.5 w-full skeleton-bar"></div>
-          <div class="h-2.5 w-3/4 skeleton-bar"></div>
-          <div class="h-2 w-1/3 skeleton-bar"></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- 6. CONTACT MODAL -->
-  <div id="contact-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 hidden opacity-0 transition-opacity duration-150">
-    <div class="bg-white dark:bg-[#121212] rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-5 sm:p-6 shadow-xl relative transform scale-95 transition-transform duration-150 border border-neutral-200 dark:border-neutral-800">
-      
-      <div class="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800 mb-4">
-        <div>
-          <h3 class="text-lg font-bold text-black dark:text-white">Contact Sean Manuel Chua</h3>
-          <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">Direct message or email at chuaseanmanuel3@gmail.com</p>
-        </div>
-        <button class="close-modal-btn p-1.5 text-neutral-500 hover:text-black dark:hover:text-white rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer" aria-label="Close modal">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <form id="contact-form" class="space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="name" class="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">Your Name</label>
-            <input type="text" id="name" required placeholder="Name" class="w-full px-3 py-2 text-xs rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white focus:outline-hidden focus:ring-2 focus:ring-neutral-400 dark:focus:ring-neutral-600 transition" />
-          </div>
-          <div>
-            <label for="email" class="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">Your Email</label>
-            <input type="email" id="email" required placeholder="email@example.com" class="w-full px-3 py-2 text-xs rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white focus:outline-hidden focus:ring-2 focus:ring-neutral-400 dark:focus:ring-neutral-600 transition" />
-          </div>
-        </div>
-
-        <div>
-          <label for="subject" class="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">Subject</label>
-          <input type="text" id="subject" required placeholder="Subject" class="w-full px-3 py-2 text-xs rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white focus:outline-hidden focus:ring-2 focus:ring-neutral-400 dark:focus:ring-neutral-600 transition" />
-        </div>
-
-        <div>
-          <label for="message" class="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">Message</label>
-          <textarea id="message" rows="3" required placeholder="Your message..." class="w-full px-3 py-2 text-xs rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white focus:outline-hidden focus:ring-2 focus:ring-neutral-400 dark:focus:ring-neutral-600 transition resize-none"></textarea>
-        </div>
-
-        <button type="submit" id="submit-btn" class="w-full bg-black dark:bg-white hover:opacity-90 text-white dark:text-black font-semibold text-xs py-2.5 rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer">
-          <span>Send Message</span>
-          <i data-lucide="send" class="w-3.5 h-3.5"></i>
-        </button>
-
-        <div id="form-feedback" class="hidden text-xs font-medium p-2.5 rounded-lg bg-neutral-100 dark:bg-neutral-800 text-black dark:text-white border border-neutral-300 dark:border-neutral-700 text-center">
-          Message sent successfully.
-        </div>
-      </form>
-
-    </div>
-  </div>
-
 </body>
 </html>
