@@ -3,385 +3,160 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sean Manuel Chua - Portfolio</title>
+    <title>Sean Manuel Chua — Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="script.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
-    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="bg-[#ffffff] dark:bg-[#0a0a0a] text-[#0a0a0a] dark:text-[#ffffff]">
-    <div id="mobile-backdrop" class="fixed inset-0 bg-[#0a0a0a]/60 z-30 hidden lg:hidden" aria-hidden="true"></div>
+<body>
+    <div class="wrap">
+        <header class="topbar">
+            <span class="topbar-meta">BSIT &middot; Philippines</span>
+            <nav class="nav" aria-label="Primary">
+                <a href="#work">Made Projects</a>
+                <a href="#about">About Me</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
 
-    <div class="min-h-screen lg:h-screen flex flex-col lg:flex-row bg-[#ffffff] dark:bg-[#0a0a0a]">
-        <!-- Sidebar -->
-        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 shrink-0 bg-[#ffffff] dark:bg-[#0a0a0a] border-r border-[#e5e5e5] dark:border-[#222222] transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-150 flex flex-col justify-between p-6 overflow-y-auto">
-            <div>
-                <div class="flex items-start justify-between gap-3">
-                    <img src="assets/images/profile.jpg" alt="Sean Manuel Chua" class="w-14 h-14 object-cover border border-[#e5e5e5] dark:border-[#222222]" />
-                    <button id="mobile-close-btn" type="button" class="lg:hidden p-2 border border-[#e5e5e5] dark:border-[#222222] text-[#0a0a0a] dark:text-[#ffffff]" aria-label="Close navigation">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
-                </div>
-
-                <div class="mt-4">
-                    <p class="text-sm font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Sean Manuel Chua</p>
-                    <p class="text-xs text-[#525252] dark:text-[#a3a3a3] mt-0.5">4th-Year BSIT Student</p>
-                    <p class="text-xs text-[#525252] dark:text-[#a3a3a3]">Philippines</p>
-                </div>
-
-                <div class="mt-4 pt-4 border-t border-[#e5e5e5] dark:border-[#222222] flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
-                    <a href="https://www.facebook.com/sean.chua.908579" target="_blank" rel="noopener noreferrer" class="text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] underline-offset-4 hover:underline">Facebook</a>
-                    <a href="https://www.instagram.com/oni.seanti/" target="_blank" rel="noopener noreferrer" class="text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] underline-offset-4 hover:underline">Instagram</a>
-                    <a href="mailto:chuaseanmanuel3@gmail.com" class="text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] underline-offset-4 hover:underline">Email</a>
-                </div>
-
-                <div class="mt-3 relative inline-block">
-                    <button id="copy-email-btn" type="button" class="text-xs px-2.5 py-1.5 border border-[#e5e5e5] dark:border-[#222222] text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] hover:border-[#0a0a0a] dark:hover:border-[#ffffff] transition-colors">Copy email</button>
-                    <span id="copy-email-tooltip" class="hidden absolute left-0 top-full mt-1 px-2 py-0.5 text-xs bg-[#0a0a0a] text-[#ffffff] dark:bg-[#ffffff] dark:text-[#0a0a0a] whitespace-nowrap">Copied</span>
-                </div>
-
-                <nav id="sidebar-nav" class="mt-6 pt-5 border-t border-[#e5e5e5] dark:border-[#222222] flex flex-col gap-1" aria-label="Primary">
-                    <a href="#top" data-view="home" class="nav-link active pl-3 py-1.5 text-sm">Home</a>
-                    <a href="#projects" data-target="projects-modal" class="nav-link open-modal-btn pl-3 py-1.5 text-sm">Projects</a>
-                    <a href="#skills" data-target="skills-modal" class="nav-link open-modal-btn pl-3 py-1.5 text-sm">Tech Skills</a>
-                    <a href="#certifications" data-target="certifications-modal" class="nav-link open-modal-btn pl-3 py-1.5 text-sm">Certifications</a>
-                    <a href="#feedback" data-target="feedback-modal" class="nav-link open-modal-btn pl-3 py-1.5 text-sm">Feedback</a>
-                    <a href="#about" data-target="about-modal" class="nav-link open-modal-btn pl-3 py-1.5 text-sm">About</a>
-                    <a href="#contact" data-target="contact-modal" class="nav-link open-modal-btn pl-3 py-1.5 text-sm">Contact</a>
-                </nav>
-            </div>
-
-            <footer class="pt-5 border-t border-[#e5e5e5] dark:border-[#222222] flex flex-col gap-3">
-                <button type="button" class="theme-toggle-btn inline-flex items-center justify-between w-full px-3 py-2 text-xs border border-[#e5e5e5] dark:border-[#222222] text-[#0a0a0a] dark:text-[#ffffff] hover:border-[#0a0a0a] dark:hover:border-[#ffffff] transition-colors">
-                    <span>Switch theme</span>
-                    <span class="dark:hidden"><i data-lucide="moon" class="w-3.5 h-3.5"></i></span>
-                    <span class="hidden dark:inline"><i data-lucide="sun" class="w-3.5 h-3.5"></i></span>
-                </button>
-                <p class="text-xs text-[#525252] dark:text-[#a3a3a3] leading-snug">&copy; 2026 Sean Manuel Chua. All rights reserved.</p>
-            </footer>
-        </aside>
-
-        <!-- Main Workspace -->
-        <div class="flex-1 flex flex-col min-w-0 lg:h-screen bg-[#ffffff] dark:bg-[#0a0a0a]">
-            <!-- Mobile Header -->
-            <div class="lg:hidden flex items-center justify-between px-5 py-3 border-b border-[#e5e5e5] dark:border-[#222222]">
-                <span class="text-sm font-semibold">Sean Manuel Chua</span>
-                <div class="flex items-center gap-2">
-                    <button type="button" class="theme-toggle-btn p-2 border border-[#e5e5e5] dark:border-[#222222]" aria-label="Switch theme">
-                        <span class="dark:hidden"><i data-lucide="moon" class="w-4 h-4"></i></span>
-                        <span class="hidden dark:inline"><i data-lucide="sun" class="w-4 h-4"></i></span>
-                    </button>
-                    <button id="mobile-menu-toggle" type="button" class="p-2 border border-[#e5e5e5] dark:border-[#222222]" aria-label="Open navigation">
-                        <i data-lucide="menu" class="w-4 h-4"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Page Header -->
-            <header id="top" class="px-6 lg:px-8 py-5 border-b border-[#e5e5e5] dark:border-[#222222] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
-                <div>
-                    <h1 class="text-[28px] leading-[1.15] tracking-[-0.025em] font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Sean Manuel Chua</h1>
-                    <p class="text-sm text-[#525252] dark:text-[#a3a3a3] mt-1">4th-year BSIT student in the Philippines building applications with Java, Python, and JavaScript.</p>
-                </div>
-                <button type="button" data-target="contact-modal" class="open-modal-btn px-4 py-2 text-sm font-medium bg-[#0a0a0a] text-[#ffffff] dark:bg-[#ffffff] dark:text-[#0a0a0a] hover:opacity-85 transition-opacity shrink-0 self-start sm:self-center">Write message</button>
-            </header>
-
-            <!-- Flat Hairline Two-Column Grid -->
-            <main class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12">
-                <!-- Left Column: About + Tech Skills -->
-                <div class="lg:col-span-5 lg:border-r border-[#e5e5e5] dark:border-[#222222] flex flex-col min-h-0">
-                    <!-- About -->
-                    <section id="about" class="px-6 lg:px-8 py-6 border-b border-[#e5e5e5] dark:border-[#222222]">
-                        <div class="flex items-center justify-between gap-4">
-                            <h2 class="text-lg font-semibold text-[#0a0a0a] dark:text-[#ffffff]">About</h2>
-                            <button type="button" data-target="about-modal" class="open-modal-btn text-xs text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] underline-offset-4 hover:underline">Read bio</button>
-                        </div>
-                        <p class="mt-3 text-sm text-[#525252] dark:text-[#d4d4d4] leading-relaxed">
-                            4th-year Bachelor of Science in Information Technology (BSIT) student in the Philippines. Building software applications with Java, Python, JavaScript, and web fundamentals. Focused on practical problem solving and clean code.
+        <main id="top">
+            <!-- Portfolio Hero: Full-bleed typographic hero + horizontal info row -->
+            <section class="hero">
+                <div class="hero-main">
+                    <div class="hero-top">
+                        <h1>Sean Manuel Chua</h1>
+                        <p class="hero-lead">
+                            4th-year BSIT student in the Philippines. I build apps and websites with Java, Python, and JavaScript.
                         </p>
-                        <dl class="mt-5 border-t border-[#e5e5e5] dark:border-[#222222] divide-y divide-[#e5e5e5] dark:divide-[#222222] text-sm">
-                            <div class="py-2.5 flex items-center justify-between gap-4">
-                                <dt class="text-[#525252] dark:text-[#a3a3a3]">Location</dt>
-                                <dd class="font-medium text-[#0a0a0a] dark:text-[#ffffff]">Philippines</dd>
-                            </div>
-                            <div class="py-2.5 flex items-center justify-between gap-4">
-                                <dt class="text-[#525252] dark:text-[#a3a3a3]">Email</dt>
-                                <dd class="font-medium text-[#0a0a0a] dark:text-[#ffffff] truncate">chuaseanmanuel3@gmail.com</dd>
-                            </div>
-                        </dl>
-                    </section>
-
-                    <!-- Tech Skills -->
-                    <section id="skills" class="flex-1 min-h-0 px-6 lg:px-8 py-6 border-b lg:border-b-0 border-[#e5e5e5] dark:border-[#222222] flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between gap-4">
-                                <h2 class="text-lg font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Tech Skills</h2>
-                                <button type="button" data-target="skills-modal" class="open-modal-btn text-xs text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] underline-offset-4 hover:underline">Full list</button>
-                            </div>
-                            <dl class="mt-4 border-t border-b border-[#e5e5e5] dark:border-[#222222] divide-y divide-[#e5e5e5] dark:divide-[#222222] text-sm">
-                                <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
-                                    <dt class="text-[#525252] dark:text-[#a3a3a3]">Languages</dt>
-                                    <dd class="font-medium text-[#0a0a0a] dark:text-[#ffffff]">Java, Python, JavaScript</dd>
-                                </div>
-                                <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
-                                    <dt class="text-[#525252] dark:text-[#a3a3a3]">Design Tools</dt>
-                                    <dd class="font-medium text-[#0a0a0a] dark:text-[#ffffff]">Figma, Canva</dd>
-                                </div>
-                                <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
-                                    <dt class="text-[#525252] dark:text-[#a3a3a3]">Development Tools</dt>
-                                    <dd class="font-medium text-[#0a0a0a] dark:text-[#ffffff]">VS Code, Git &amp; GitHub</dd>
-                                </div>
-                            </dl>
+                        <div class="hero-actions">
+                            <a href="#work" class="btn-primary">View projects</a>
+                            <a href="mailto:chuaseanmanuel3@gmail.com" class="btn-secondary">Email me</a>
                         </div>
-                        <p class="mt-4 text-xs text-[#525252] dark:text-[#a3a3a3]">7 listed tools across languages, design, and version control.</p>
-                    </section>
-                </div>
+                    </div>
 
-                <!-- Right Column: Skeleton Sections for Unentered Items -->
-                <div class="lg:col-span-7 flex flex-col min-h-0">
-                    <!-- Projects -->
-                    <section id="projects" class="flex-1 min-h-0 px-6 lg:px-8 py-6 border-b border-[#e5e5e5] dark:border-[#222222] flex flex-col justify-between">
+                    <dl class="quick-info-row">
                         <div>
-                            <div class="flex items-center justify-between gap-4">
-                                <h2 class="text-lg font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Projects</h2>
-                                <button type="button" data-target="projects-modal" class="open-modal-btn text-xs text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] underline-offset-4 hover:underline">Open view</button>
-                            </div>
-                            <ul class="mt-4 border-t border-b border-[#e5e5e5] dark:border-[#222222] divide-y divide-[#e5e5e5] dark:divide-[#222222]" aria-label="Projects loading skeleton">
-                                <li class="py-4 open-modal-btn cursor-pointer" data-target="projects-modal">
-                                    <div class="flex items-center justify-between gap-4 mb-2.5">
-                                        <div class="skeleton-bar h-3.5 w-44"></div>
-                                        <div class="skeleton-bar h-3 w-16"></div>
-                                    </div>
-                                    <div class="skeleton-bar h-2.5 w-11/12"></div>
-                                </li>
-                                <li class="py-4 open-modal-btn cursor-pointer" data-target="projects-modal">
-                                    <div class="flex items-center justify-between gap-4 mb-2.5">
-                                        <div class="skeleton-bar h-3.5 w-52"></div>
-                                        <div class="skeleton-bar h-3 w-14"></div>
-                                    </div>
-                                    <div class="skeleton-bar h-2.5 w-4/5"></div>
-                                </li>
-                                <li class="py-4 open-modal-btn cursor-pointer" data-target="projects-modal">
-                                    <div class="flex items-center justify-between gap-4 mb-2.5">
-                                        <div class="skeleton-bar h-3.5 w-36"></div>
-                                        <div class="skeleton-bar h-3 w-16"></div>
-                                    </div>
-                                    <div class="skeleton-bar h-2.5 w-5/6"></div>
-                                </li>
-                                <li class="py-4 open-modal-btn cursor-pointer" data-target="projects-modal">
-                                    <div class="flex items-center justify-between gap-4 mb-2.5">
-                                        <div class="skeleton-bar h-3.5 w-48"></div>
-                                        <div class="skeleton-bar h-3 w-12"></div>
-                                    </div>
-                                    <div class="skeleton-bar h-2.5 w-3/4"></div>
-                                </li>
-                            </ul>
+                            <dt>Degree</dt>
+                            <dd>BSIT, 4th Year</dd>
                         </div>
-                        <p class="mt-4 text-xs text-[#525252] dark:text-[#a3a3a3]">Project entries will appear here once added.</p>
-                    </section>
-
-                    <!-- Bottom Hairline Split: Certifications + Feedback -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 shrink-0">
-                        <!-- Certifications -->
-                        <section id="certifications" class="px-6 lg:px-8 py-6 border-b sm:border-b-0 sm:border-r border-[#e5e5e5] dark:border-[#222222]">
-                            <div class="flex items-center justify-between gap-4">
-                                <h2 class="text-lg font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Certifications</h2>
-                                <button type="button" data-target="certifications-modal" class="open-modal-btn text-xs text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] underline-offset-4 hover:underline">Open view</button>
-                            </div>
-                            <ul class="mt-4 border-t border-[#e5e5e5] dark:border-[#222222] divide-y divide-[#e5e5e5] dark:divide-[#222222]" aria-label="Certifications loading skeleton">
-                                <li class="py-3 open-modal-btn cursor-pointer" data-target="certifications-modal">
-                                    <div class="skeleton-bar h-3 w-4/5 mb-2"></div>
-                                    <div class="skeleton-bar h-2.5 w-1/2"></div>
-                                </li>
-                                <li class="py-3 open-modal-btn cursor-pointer" data-target="certifications-modal">
-                                    <div class="skeleton-bar h-3 w-3/4 mb-2"></div>
-                                    <div class="skeleton-bar h-2.5 w-2/5"></div>
-                                </li>
-                            </ul>
-                        </section>
-
-                        <!-- Feedback -->
-                        <section id="feedback" class="px-6 lg:px-8 py-6">
-                            <div class="flex items-center justify-between gap-4">
-                                <h2 class="text-lg font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Feedback</h2>
-                                <button type="button" data-target="feedback-modal" class="open-modal-btn text-xs text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] underline-offset-4 hover:underline">Open view</button>
-                            </div>
-                            <ul class="mt-4 border-t border-[#e5e5e5] dark:border-[#222222] divide-y divide-[#e5e5e5] dark:divide-[#222222]" aria-label="Feedback loading skeleton">
-                                <li class="py-3 open-modal-btn cursor-pointer" data-target="feedback-modal">
-                                    <div class="skeleton-bar h-3 w-11/12 mb-2"></div>
-                                    <div class="skeleton-bar h-2.5 w-1/3"></div>
-                                </li>
-                                <li class="py-3 open-modal-btn cursor-pointer" data-target="feedback-modal">
-                                    <div class="skeleton-bar h-3 w-5/6 mb-2"></div>
-                                    <div class="skeleton-bar h-2.5 w-2/5"></div>
-                                </li>
-                            </ul>
-                        </section>
-                    </div>
+                        <div>
+                            <dt>Location</dt>
+                            <dd>Philippines</dd>
+                        </div>
+                        <div>
+                            <dt>Focus</dt>
+                            <dd>Web Apps &amp; Tools</dd>
+                        </div>
+                        <div>
+                            <dt>Programming Languages</dt>
+                            <dd>Java, Python, JS</dd>
+                        </div>
+                    </dl>
                 </div>
-            </main>
-        </div>
-    </div>
 
-    <!-- Projects Modal -->
-    <div id="projects-modal" class="modal-overlay fixed inset-0 z-50 hidden opacity-0 items-center justify-center bg-[#0a0a0a]/70 p-4 transition-opacity duration-150" role="dialog" aria-modal="true" aria-labelledby="projects-modal-title">
-        <div class="transform scale-95 transition-transform duration-150 w-full max-w-xl bg-[#ffffff] dark:bg-[#0a0a0a] border border-[#e5e5e5] dark:border-[#222222]">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-[#e5e5e5] dark:border-[#222222]">
-                <h3 id="projects-modal-title" class="font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Projects</h3>
-                <button type="button" class="close-modal-btn p-1.5 text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff]" aria-label="Close">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <div class="p-6">
-                <ul class="border-t border-b border-[#e5e5e5] dark:border-[#222222] divide-y divide-[#e5e5e5] dark:divide-[#222222]">
-                    <li class="py-4">
-                        <div class="skeleton-bar h-4 w-48 mb-2.5"></div>
-                        <div class="skeleton-bar h-3 w-full mb-1.5"></div>
-                        <div class="skeleton-bar h-3 w-4/5"></div>
-                    </li>
-                    <li class="py-4">
-                        <div class="skeleton-bar h-4 w-56 mb-2.5"></div>
-                        <div class="skeleton-bar h-3 w-11/12 mb-1.5"></div>
-                        <div class="skeleton-bar h-3 w-3/4"></div>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
+                <aside class="hero-aside">
+                    <img src="assets/images/profile.jpg" alt="Portrait of Sean Manuel Chua" class="hero-photo" />
+                </aside>
+            </section>
 
-    <!-- About Modal -->
-    <div id="about-modal" class="modal-overlay fixed inset-0 z-50 hidden opacity-0 items-center justify-center bg-[#0a0a0a]/70 p-4 transition-opacity duration-150" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
-        <div class="transform scale-95 transition-transform duration-150 w-full max-w-lg bg-[#ffffff] dark:bg-[#0a0a0a] border border-[#e5e5e5] dark:border-[#222222]">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-[#e5e5e5] dark:border-[#222222]">
-                <h3 id="about-modal-title" class="font-semibold text-[#0a0a0a] dark:text-[#ffffff]">About Sean Manuel Chua</h3>
-                <button type="button" class="close-modal-btn p-1.5 text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff]" aria-label="Close">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <div class="p-6 space-y-5">
-                <div class="flex items-center gap-4">
-                    <img src="assets/images/profile.jpg" alt="Sean Manuel Chua" class="w-16 h-16 object-cover border border-[#e5e5e5] dark:border-[#222222]" />
-                    <div>
-                        <p class="font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Sean Manuel Chua</p>
-                        <p class="text-xs text-[#525252] dark:text-[#a3a3a3] mt-0.5">4th-Year BSIT Student &middot; Philippines</p>
-                    </div>
+            <!-- Selected Work: proportional project row -->
+            <section id="work" class="section">
+                <div class="section-head">
+                    <h2>Made Projects</h2>
+                    <span class="section-meta">1 project</span>
                 </div>
-                <p class="text-sm text-[#525252] dark:text-[#d4d4d4] leading-relaxed">
-                    4th-year Bachelor of Science in Information Technology (BSIT) student in the Philippines. Building software applications with Java, Python, JavaScript, and web fundamentals. Focused on practical problem solving and clean code.
-                </p>
-            </div>
-        </div>
-    </div>
 
-    <!-- Tech Skills Modal -->
-    <div id="skills-modal" class="modal-overlay fixed inset-0 z-50 hidden opacity-0 items-center justify-center bg-[#0a0a0a]/70 p-4 transition-opacity duration-150" role="dialog" aria-modal="true" aria-labelledby="skills-modal-title">
-        <div class="transform scale-95 transition-transform duration-150 w-full max-w-lg bg-[#ffffff] dark:bg-[#0a0a0a] border border-[#e5e5e5] dark:border-[#222222]">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-[#e5e5e5] dark:border-[#222222]">
-                <h3 id="skills-modal-title" class="font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Tech Skills</h3>
-                <button type="button" class="close-modal-btn p-1.5 text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff]" aria-label="Close">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <div class="p-6">
-                <dl class="border-t border-b border-[#e5e5e5] dark:border-[#222222] divide-y divide-[#e5e5e5] dark:divide-[#222222] text-sm">
-                    <div class="py-3.5 flex items-center justify-between gap-4">
-                        <dt class="text-[#525252] dark:text-[#a3a3a3]">Languages</dt>
-                        <dd class="font-medium text-[#0a0a0a] dark:text-[#ffffff]">Java, Python, JavaScript</dd>
+                <article class="project-row">
+                    <a href="https://aral-seven.vercel.app" target="_blank" rel="noopener noreferrer" class="project-thumb">
+                        <img src="assets/images/aral-landing.png" alt="ARAL web application landing page" />
+                    </a>
+
+                    <div class="project-body">
+                        <div class="project-title-row">
+                            <h3>ARAL — Assisted Reviewer for Academic Learning</h3>
+                            <span class="section-meta">2026</span>
+                        </div>
+                        <p class="project-desc">
+                            A free web app that turns uploaded notes into quizzes and flashcards. No login needed. Has Practice and Exam modes across 7 study formats.
+                        </p>
+                        <div class="project-footer">
+                            <span class="project-stack">Python &middot; HTML &middot; CSS &middot; JavaScript &middot; Gemini API</span>
+                            <a href="https://aral-seven.vercel.app" target="_blank" rel="noopener noreferrer" class="text-link">Visit live app ↗</a>
+                        </div>
                     </div>
-                    <div class="py-3.5 flex items-center justify-between gap-4">
-                        <dt class="text-[#525252] dark:text-[#a3a3a3]">Design Tools</dt>
-                        <dd class="font-medium text-[#0a0a0a] dark:text-[#ffffff]">Figma, Canva</dd>
-                    </div>
-                    <div class="py-3.5 flex items-center justify-between gap-4">
-                        <dt class="text-[#525252] dark:text-[#a3a3a3]">Development Tools</dt>
-                        <dd class="font-medium text-[#0a0a0a] dark:text-[#ffffff]">VS Code, Git &amp; GitHub</dd>
-                    </div>
-                </dl>
-            </div>
-        </div>
-    </div>
+                </article>
+            </section>
 
-    <!-- Certifications Modal -->
-    <div id="certifications-modal" class="modal-overlay fixed inset-0 z-50 hidden opacity-0 items-center justify-center bg-[#0a0a0a]/70 p-4 transition-opacity duration-150" role="dialog" aria-modal="true" aria-labelledby="certs-modal-title">
-        <div class="transform scale-95 transition-transform duration-150 w-full max-w-lg bg-[#ffffff] dark:bg-[#0a0a0a] border border-[#e5e5e5] dark:border-[#222222]">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-[#e5e5e5] dark:border-[#222222]">
-                <h3 id="certs-modal-title" class="font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Certifications</h3>
-                <button type="button" class="close-modal-btn p-1.5 text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff]" aria-label="Close">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <div class="p-6">
-                <ul class="border-t border-b border-[#e5e5e5] dark:border-[#222222] divide-y divide-[#e5e5e5] dark:divide-[#222222]">
-                    <li class="py-4">
-                        <div class="skeleton-bar h-3.5 w-3/4 mb-2"></div>
-                        <div class="skeleton-bar h-2.5 w-1/2"></div>
-                    </li>
-                    <li class="py-4">
-                        <div class="skeleton-bar h-3.5 w-2/3 mb-2"></div>
-                        <div class="skeleton-bar h-2.5 w-2/5"></div>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <!-- Feedback Modal -->
-    <div id="feedback-modal" class="modal-overlay fixed inset-0 z-50 hidden opacity-0 items-center justify-center bg-[#0a0a0a]/70 p-4 transition-opacity duration-150" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title">
-        <div class="transform scale-95 transition-transform duration-150 w-full max-w-lg bg-[#ffffff] dark:bg-[#0a0a0a] border border-[#e5e5e5] dark:border-[#222222]">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-[#e5e5e5] dark:border-[#222222]">
-                <h3 id="feedback-modal-title" class="font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Feedback</h3>
-                <button type="button" class="close-modal-btn p-1.5 text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff]" aria-label="Close">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <div class="p-6">
-                <ul class="border-t border-b border-[#e5e5e5] dark:border-[#222222] divide-y divide-[#e5e5e5] dark:divide-[#222222]">
-                    <li class="py-4">
-                        <div class="skeleton-bar h-3 w-full mb-2"></div>
-                        <div class="skeleton-bar h-3 w-4/5 mb-2"></div>
-                        <div class="skeleton-bar h-2.5 w-1/3"></div>
-                    </li>
-                    <li class="py-4">
-                        <div class="skeleton-bar h-3 w-11/12 mb-2"></div>
-                        <div class="skeleton-bar h-2.5 w-2/5"></div>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <!-- Contact Modal -->
-    <div id="contact-modal" class="modal-overlay fixed inset-0 z-50 hidden opacity-0 items-center justify-center bg-[#0a0a0a]/70 p-4 transition-opacity duration-150" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
-        <div class="transform scale-95 transition-transform duration-150 w-full max-w-lg bg-[#ffffff] dark:bg-[#0a0a0a] border border-[#e5e5e5] dark:border-[#222222]">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-[#e5e5e5] dark:border-[#222222]">
-                <h3 id="contact-modal-title" class="font-semibold text-[#0a0a0a] dark:text-[#ffffff]">Contact Sean Manuel Chua</h3>
-                <button type="button" class="close-modal-btn p-1.5 text-[#525252] dark:text-[#a3a3a3] hover:text-[#0a0a0a] dark:hover:text-[#ffffff]" aria-label="Close">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <form id="contact-form" class="p-6 space-y-4">
+            <!-- About & Skills -->
+            <section id="about" class="section about-grid">
                 <div>
-                    <label for="sender-name" class="block text-xs font-medium text-[#525252] dark:text-[#a3a3a3] mb-1.5">Name</label>
-                    <input id="sender-name" type="text" required class="w-full px-3 py-2 text-sm bg-[#ffffff] dark:bg-[#0a0a0a] border border-[#e5e5e5] dark:border-[#222222] text-[#0a0a0a] dark:text-[#ffffff] focus:border-[#0a0a0a] dark:focus:border-[#ffffff] outline-none" />
+                    <h2>About Me</h2>
+                    <p class="about-copy">
+                        I am a 4th-year BSIT student in the Philippines. I make simple, useful software and learn new tools as I go.
+                    </p>
                 </div>
+
                 <div>
-                    <label for="sender-email" class="block text-xs font-medium text-[#525252] dark:text-[#a3a3a3] mb-1.5">Email</label>
-                    <input id="sender-email" type="email" required class="w-full px-3 py-2 text-sm bg-[#ffffff] dark:bg-[#0a0a0a] border border-[#e5e5e5] dark:border-[#222222] text-[#0a0a0a] dark:text-[#ffffff] focus:border-[#0a0a0a] dark:focus:border-[#ffffff] outline-none" />
+                    <h2>Tech Skills</h2>
+                    <dl class="skills-list">
+                        <div>
+                            <dt>Languages</dt>
+                            <dd>Java, Python, JavaScript</dd>
+                        </div>
+                        <div>
+                            <dt>Design Tools</dt>
+                            <dd>Figma, Canva</dd>
+                        </div>
+                        <div>
+                            <dt>Development Tools</dt>
+                            <dd>VS Code, Git &amp; GitHub</dd>
+                        </div>
+                    </dl>
                 </div>
-                <div>
-                    <label for="sender-message" class="block text-xs font-medium text-[#525252] dark:text-[#a3a3a3] mb-1.5">Message</label>
-                    <textarea id="sender-message" rows="3" required class="w-full px-3 py-2 text-sm bg-[#ffffff] dark:bg-[#0a0a0a] border border-[#e5e5e5] dark:border-[#222222] text-[#0a0a0a] dark:text-[#ffffff] focus:border-[#0a0a0a] dark:focus:border-[#ffffff] outline-none resize-none"></textarea>
+            </section>
+
+            <!-- Contact -->
+            <section id="contact" class="contact-section">
+                <div class="contact-left">
+                    <h2>Get in touch</h2>
+                    <p>Email me for projects, questions, or feedback.</p>
                 </div>
-                <div id="form-feedback" class="hidden p-3 text-xs border border-[#e5e5e5] dark:border-[#222222]"></div>
-                <div class="flex items-center justify-between pt-2">
-                    <span class="text-xs text-[#525252] dark:text-[#a3a3a3]">chuaseanmanuel3@gmail.com</span>
-                    <button id="submit-btn" type="submit" class="px-4 py-2 text-sm font-medium bg-[#0a0a0a] text-[#ffffff] dark:bg-[#ffffff] dark:text-[#0a0a0a] hover:opacity-85 transition-opacity">Send</button>
+                <div class="contact-right">
+                    <a href="mailto:chuaseanmanuel3@gmail.com" class="contact-email">chuaseanmanuel3@gmail.com</a>
+                    <div class="contact-actions">
+                        <button id="copy-email" type="button" class="copy-btn">Copy email</button>
+                        <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+                    </div>
                 </div>
-            </form>
-        </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="socials">
+                <a href="https://www.facebook.com/sean.chua.908579" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.6V4.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.6V14h2.7v8h3.2z"/>
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/oni.seanti/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+                    </svg>
+                </a>
+                <a href="mailto:chuaseanmanuel3@gmail.com" aria-label="Email" title="Email">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="14" rx="2"/>
+                        <path d="m3 7 9 6 9-6"/>
+                    </svg>
+                </a>
+            </div>
+            <span class="copyright">&copy; 2026 Sean Manuel Chua</span>
+        </footer>
     </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
